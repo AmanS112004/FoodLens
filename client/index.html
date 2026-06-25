@@ -13,7 +13,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- PWA Settings -->
     <link rel="manifest" href="/manifest.json" />
@@ -24,16 +24,21 @@
     
     <style>
       /* Prevent FOUC and set base cream color immediately */
-      html, body {
+      html {
         background-color: #FCFDC8;
+        background-image: radial-gradient(circle at top, rgba(252, 253, 200, 0.90) 0%, rgba(255, 251, 220, 0.94) 50%, rgba(248, 248, 235, 1.0) 100%);
+        min-height: 100%;
+      }
+      body {
+        background-color: transparent;
         color: #1C2526;
         margin: 0;
         padding: 0;
-        font-family: 'Outfit', 'Inter', sans-serif;
+        font-family: 'Inter', sans-serif;
       }
     </style>
   </head>
-  <body class="bg-brand-background text-brand-text">
+  <body class="bg-transparent text-brand-text">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

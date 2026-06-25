@@ -22,7 +22,8 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['Outfit', 'Inter', 'sans-serif'],
+        sans: ['Inter', 'sans-serif'],
+        heading: ['Sora', 'sans-serif'],
       },
       boxShadow: {
         soft: '0 4px 15px -3px rgba(76, 157, 176, 0.08)',

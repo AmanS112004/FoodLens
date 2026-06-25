@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useApp } from '../store/context';
 import { 
   Upload, FileText, Sparkles, AlertTriangle, 
@@ -16,7 +17,8 @@ const alternativeSnacks = [
 ];
 
 export default function InstantAnalyze() {
-  const { runImageAnalysis, loading, scanState, setScanState, resetCounter } = useApp();
+  const navigate = useNavigate();
+  const { runImageAnalysis, loading, scanState, setScanState, resetCounter, triggerReset } = useApp();
   const [scanProgress, setScanProgress] = useState('');
   const [progressStep, setProgressStep] = useState(0);
   const [errorMessage, setErrorMessage] = useState('');
@@ -627,6 +629,27 @@ export default function InstantAnalyze() {
   return (
     <div id="analyze-section" className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 transition-all duration-300 ${scanState === 'result' ? 'py-6' : 'py-16'}`}>
       
+      {/* Standalone navigation subheader */}
+      <div className="max-w-4xl mx-auto mb-8 flex justify-between items-center select-none animate-in fade-in duration-300">
+        <button 
+          onClick={() => {
+            triggerReset();
+            navigate('/');
+          }}
+          className="flex items-center gap-1.5 text-xs font-black text-brand-primary hover:text-brand-primary/80 transition-colors focus:outline-none uppercase tracking-wider"
+        >
+          ← Back to Home
+        </button>
+        {scanState === 'result' && (
+          <button 
+            onClick={triggerReset}
+            className="flex items-center gap-1.5 text-xs font-black text-brand-primary hover:text-brand-primary/80 transition-colors focus:outline-none uppercase tracking-wider"
+          >
+            Scan another product →
+          </button>
+        )}
+      </div>
+
       {/* Header section - ANALYZE */}
       {scanState !== 'result' && (
         <div className="text-center max-w-3xl mx-auto mb-12 select-none">

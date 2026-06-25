@@ -216,9 +216,9 @@ function Overlay() {
   const handleCtaClick = () => {
     const targetId = data?.id;
     if (targetId) {
-      window.open(`http://localhost:5173/?id=${targetId}`, '_blank');
+      window.open(`http://localhost:5173/analyze?id=${targetId}`, '_blank');
     } else {
-      window.open(`http://localhost:5173/`, '_blank');
+      window.open(`http://localhost:5173/analyze`, '_blank');
     }
   };
 

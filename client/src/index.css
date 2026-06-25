@@ -4,8 +4,9 @@
 
 @layer base {
   body {
-    @apply bg-brand-background text-brand-text antialiased selection:bg-brand-primary/20;
+    @apply bg-transparent text-brand-text antialiased selection:bg-brand-primary/20;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-family: 'Inter', sans-serif;
   }
   
   /* Customized premium scrollbar */
@@ -28,16 +29,34 @@
 @layer components {
   /* Handcrafted premium card styling */
   .premium-card {
-    @apply bg-brand-cardBg border border-brand-primary/10 rounded-2xl p-6 shadow-card hover:shadow-hover hover:border-brand-primary/25 transition-all duration-300;
+    @apply bg-brand-cardBg border border-brand-primary/10 rounded-2xl p-6 shadow-card hover:shadow-hover hover:border-brand-primary/25 transition-all;
+    transition-duration: 180ms; /* Cards 180ms duration */
   }
 
   /* Interactive button states with micro-movement */
   .btn-primary {
-    @apply bg-brand-primary text-[#FFFEEF] font-semibold px-6 py-3 rounded-xl hover:bg-[#3d8c9e] shadow-soft hover:shadow-premium hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2;
+    @apply text-[#FFFEEF] font-bold px-6 py-3 rounded-xl shadow-soft hover:shadow-premium hover:-translate-y-[2px] active:translate-y-0 active:scale-[0.99] transition-all flex items-center justify-center gap-2;
+    background: rgba(76, 157, 176, 0.85); /* Premium Moonstone color */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    transition-duration: 120ms; /* Buttons 120ms duration */
+  }
+  .btn-primary:hover {
+    background: rgba(76, 157, 176, 0.95);
+    box-shadow: 0 12px 40px rgba(76, 157, 176, 0.20);
   }
 
   .btn-secondary {
-    @apply bg-[#FFFEEF] border border-brand-primary/20 text-brand-text font-semibold px-6 py-3 rounded-xl hover:bg-brand-secondary/40 shadow-soft hover:shadow-card hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2;
+    @apply border border-brand-charcoal/10 text-brand-text font-bold px-6 py-3 rounded-xl shadow-soft hover:shadow-card hover:-translate-y-[2px] active:translate-y-0 active:scale-[0.99] transition-all flex items-center justify-center gap-2;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition-duration: 120ms; /* Buttons 120ms duration */
+  }
+  .btn-secondary:hover {
+    background: rgba(76, 157, 176, 0.06);
+    border-color: rgba(76, 157, 176, 0.3);
   }
 
   /* Badge styling */
@@ -46,8 +65,143 @@
   }
 }
 
-/* Blur backdrop properties for Apple/Stripe feel navbar */
-.backdrop-blur-nav {
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+/* Custom premium styles */
+.font-heading {
+  font-family: 'Sora', sans-serif;
 }
+
+/* Glass haze layout overlay */
+.glass-haze {
+  backdrop-filter: blur(40px) saturate(120%);
+  -webkit-backdrop-filter: blur(40px) saturate(120%);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Premium noise layer */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.015; /* 1.5% noise density */
+}
+
+/* Opacity drift keyframes for hero text */
+@keyframes opacityDrift {
+  0%, 100% {
+    opacity: 0.82;
+  }
+  50% {
+    opacity: 1.0;
+  }
+}
+.opacity-drift {
+  animation: opacityDrift 9s ease-in-out infinite;
+}
+
+/* Shimmer gradient for animated protein labels text */
+@keyframes textShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.shimmer-text {
+  background: linear-gradient(
+    135deg,
+    #1E293B 0%,
+    #4C9DB0 25%,
+    #7AA9B8 50%,
+    #4C9DB0 75%,
+    #1E293B 100%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: textShimmer 7s ease-in-out infinite;
+}
+
+/* Moving background ambient light keyframes */
+@keyframes movingLight {
+  0% {
+    transform: translate(-10%, -10%) scale(1);
+  }
+  50% {
+    transform: translate(20%, 30%) scale(1.15);
+  }
+  100% {
+    transform: translate(-10%, -10%) scale(1);
+  }
+}
+
+.moving-light-blob {
+  animation: movingLight 25s ease-in-out infinite;
+  filter: blur(120px);
+  opacity: 0.45;
+}
+
+/* Standard opacity fade for micro interactions */
+.fade-hover {
+  transition: opacity 200ms ease-in-out;
+}
+
+/* Circular Reveal Lens Masks */
+.mask-outside {
+  -webkit-mask-image: radial-gradient(circle 125px at var(--lens-x, 50%) var(--lens-y, 50%), transparent 95px, rgba(0,0,0,0.15) 115px, black 125px);
+  mask-image: radial-gradient(circle 125px at var(--lens-x, 50%) var(--lens-y, 50%), transparent 95px, rgba(0,0,0,0.15) 115px, black 125px);
+}
+
+.mask-inside {
+  -webkit-mask-image: radial-gradient(circle 125px at var(--lens-x, 50%) var(--lens-y, 50%), black 95px, rgba(0,0,0,0.15) 115px, transparent 125px);
+  mask-image: radial-gradient(circle 125px at var(--lens-x, 50%) var(--lens-y, 50%), black 95px, rgba(0,0,0,0.15) 115px, transparent 125px);
+}
+
+/* Micro sparkles inside lens container */
+@keyframes sparkleFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translate3d(var(--sparkle-drift-x, 15px), var(--sparkle-drift-y, -25px), 0) scale(1.3);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.15;
+  }
+}
+
+.lens-sparkle {
+  animation: sparkleFloat 8s ease-in-out infinite alternate;
+}
+
+/* Shaker image hover shake animation */
+@keyframes shake-shaker {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  10% { transform: translate3d(-3px, -2px, 0) rotate(-1.5deg); }
+  20% { transform: translate3d(3px, 2px, 0) rotate(2deg); }
+  30% { transform: translate3d(-4px, 1px, 0) rotate(-2.5deg); }
+  40% { transform: translate3d(4px, -1px, 0) rotate(2.5deg); }
+  50% { transform: translate3d(-3px, 3px, 0) rotate(-2deg); }
+  60% { transform: translate3d(3px, -2px, 0) rotate(1.5deg); }
+  70% { transform: translate3d(-2px, -1px, 0) rotate(-1deg); }
+  80% { transform: translate3d(2px, 3px, 0) rotate(1deg); }
+  90% { transform: translate3d(-3px, -1px, 0) rotate(-1.5deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+.shaker-image {
+  @apply w-full max-w-[420px] object-contain drop-shadow-[0_10px_35px_rgba(76,157,176,0.12)] transition-transform duration-300;
+  will-change: transform;
+}
+
+.shaker-image:hover {
+  animation: shake-shaker 0.38s ease-in-out infinite;
+}
+
+
