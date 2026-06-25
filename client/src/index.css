@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-brand-background text-brand-text antialiased selection:bg-brand-primary/20;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  
+  /* Customized premium scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #FCFDC8;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #4C9DB050;
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4C9DB0A0;
+  }
+}
+
+@layer components {
+  /* Handcrafted premium card styling */
+  .premium-card {
+    @apply bg-brand-cardBg border border-brand-primary/10 rounded-2xl p-6 shadow-card hover:shadow-hover hover:border-brand-primary/25 transition-all duration-300;
+  }
+
+  /* Interactive button states with micro-movement */
+  .btn-primary {
+    @apply bg-brand-primary text-[#FFFEEF] font-semibold px-6 py-3 rounded-xl hover:bg-[#3d8c9e] shadow-soft hover:shadow-premium hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2;
+  }
+
+  .btn-secondary {
+    @apply bg-[#FFFEEF] border border-brand-primary/20 text-brand-text font-semibold px-6 py-3 rounded-xl hover:bg-brand-secondary/40 shadow-soft hover:shadow-card hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2;
+  }
+
+  /* Badge styling */
+  .badge-premium {
+    @apply px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider border border-brand-primary/10;
+  }
+}
+
+/* Blur backdrop properties for Apple/Stripe feel navbar */
+.backdrop-blur-nav {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}

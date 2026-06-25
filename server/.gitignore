@@ -1,0 +1,17 @@
+# Server specific ignored files
+
+# Dependencies
+node_modules/
+
+# Environment variables (contains sensitive secrets/keys)
+.env
+.env.local
+.env.*.local
+
+# Temp uploads & user uploads
+uploads/temp/*
+!uploads/temp/.gitkeep
+
+# Logs
+*.log
+logs/

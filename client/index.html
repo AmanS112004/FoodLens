@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔍</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary SEO Meta Tags -->
+    <title>ProteinLens | Nutrition Intelligence & Protein Quality Scanner</title>
+    <meta name="title" content="ProteinLens | Nutrition Intelligence & Protein Quality Scanner" />
+    <meta name="description" content="Stop trusting deceptive front-label protein claims. Instantly analyze ingredients, estimate true protein-to-calorie density, scan barcodes, and compare products." />
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- PWA Settings -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#4C9DB0" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ProteinLens" />
+    
+    <style>
+      /* Prevent FOUC and set base cream color immediately */
+      html, body {
+        background-color: #FCFDC8;
+        color: #1C2526;
+        margin: 0;
+        padding: 0;
+        font-family: 'Outfit', 'Inter', sans-serif;
+      }
+    </style>
+  </head>
+  <body class="bg-brand-background text-brand-text">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
