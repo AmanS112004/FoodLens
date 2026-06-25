@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "ProteinLens Shopping Overlay",
+  "version": "1.0.0",
+  "description": "Lightweight product nutrition scoring overlay on shopping websites.",
+  "permissions": [
+    "activeTab"
+  ],
+  "host_permissions": [
+    "http://localhost:5000/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "dist/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["dist/content.js"],
+      "css": ["dist/content.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["dist/content.css"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "action": {
+    "default_title": "ProteinLens Overlay"
+  }
+}

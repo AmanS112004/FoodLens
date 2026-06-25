@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  /* Premium buttons mapped from main site components */
+  .btn-primary {
+    @apply bg-brand-primary text-[#FFFEEF] font-semibold px-6 py-2.5 rounded-xl hover:bg-[#3d8c9e] shadow-soft hover:shadow-premium active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2;
+  }
+
+  .btn-secondary {
+    @apply bg-[#FFFEEF] border border-brand-primary/20 text-brand-text font-semibold px-6 py-2.5 rounded-xl hover:bg-brand-secondary/40 shadow-soft hover:shadow-card active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2;
+  }
+}
+
+/* Custom scrollbars inside the extension popup */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #FCFDC8;
+}
+::-webkit-scrollbar-thumb {
+  background: #4C9DB050;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4C9DB0A0;
+}
+
+/* Base custom classes to match ProteinLens branding styling */
+.glass-effect {
+  background: rgba(255, 253, 240, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(76, 157, 176, 0.15);
+}
+
+/* Shimmer animation keyframes for skeleton screens */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, rgba(76, 157, 176, 0.05) 25%, rgba(76, 157, 176, 0.15) 50%, rgba(76, 157, 176, 0.05) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+

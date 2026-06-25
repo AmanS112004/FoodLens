@@ -5,6 +5,11 @@ const path = require('path');
 const fs = require('fs');
 const { runOcrOnImage } = require('../services/ocrService');
 const { executePipeline } = require('../services/pipelineService');
+const Product = require('../models/Product');
+const Scan = require('../models/Scan');
+const mockDb = require('../services/mockDbService');
+const { getDbMode } = require('../config/db');
+
 
 // Configure Multer for temporary storage
 const uploadDir = path.join(__dirname, '../uploads/temp');
@@ -22,11 +27,17 @@ const storage = multer.diskStorage({
 });
 
 const fileFilter = (req, file, cb) => {
+  console.log(`[Multer Filter] Received file: ${file.originalname}, mimetype: ${file.mimetype}`);
   const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
-  if (allowedTypes.includes(file.mimetype)) {
+  
+  // Extension fallback check
+  const ext = path.extname(file.originalname).toLowerCase();
+  const allowedExtensions = ['.jpg', '.jpeg', '.png', '.webp'];
+
+  if (allowedTypes.includes(file.mimetype) || allowedExtensions.includes(ext)) {
     cb(null, true);
   } else {
-    cb(new Error('Unsupported file format. Please upload JPG, JPEG, PNG, or WEBP images.'), false);
+    cb(new Error(`Unsupported file format (${file.mimetype}). Please upload JPG, JPEG, PNG, or WEBP images.`), false);
   }
 };
 
@@ -196,14 +207,67 @@ router.post('/', upload.array('images', 3), async (req, res) => {
       rawText: combinedRawText
     };
 
-    // Steps 3 - 9. Pipeline Processing
     console.log('[Steps 3-9] Running unified nutrition extraction and scoring pipeline on merged data...');
     const pipelineData = executePipeline(mergedData, avgTextExtractionConfidence, avgFieldMappingConfidence);
     console.log(`[Pipeline] Unified Complete. Score: ${pipelineData.proteinScore}. Verdict: ${pipelineData.proteinDensity.category}`);
 
+    // Save to Database
+    const isMock = getDbMode();
+    const uniqueId = `prod-${Date.now()}`;
+    const verdictLabel = pipelineData.proteinScore >= 85 ? 'Excellent' : 
+                         pipelineData.proteinScore >= 70 ? 'Good' : 
+                         pipelineData.proteinScore >= 50 ? 'Average' : 'Avoid';
+                         
+    const productPayload = {
+      id: uniqueId,
+      name: productName,
+      brand: brand,
+      calories: calories || 0,
+      protein: protein || 0,
+      carbs: carbs || 0,
+      fat: fat || 0,
+      servingSize: servingSize || '1 Serving',
+      proteinDensity: pipelineData.proteinDensity.ratio,
+      proteinScore: pipelineData.proteinScore,
+      verdict: verdictLabel,
+      fullAnalysis: pipelineData
+    };
+
+    try {
+      if (isMock) {
+        await mockDb.createProduct(productPayload);
+        await mockDb.createScan({
+          userId: 'anonymous',
+          productId: uniqueId,
+          productName: productName,
+          brand: brand,
+          proteinScore: pipelineData.proteinScore,
+          verdict: verdictLabel
+        });
+      } else {
+        const productObj = new Product(productPayload);
+        await productObj.save();
+        
+        const scanObj = new Scan({
+          userId: 'anonymous',
+          productId: uniqueId,
+          productName: productName,
+          brand: brand,
+          proteinScore: pipelineData.proteinScore,
+          verdict: verdictLabel
+        });
+        await scanObj.save();
+      }
+      console.log(`[Database] Successfully persisted product scan with ID: ${uniqueId}`);
+    } catch (saveErr) {
+      console.warn('⚠️ Non-blocking database save failed:', saveErr.message);
+    }
+
     // Return combined response
     return res.json({
       success: true,
+      id: uniqueId,
+      analysis_id: uniqueId,
       metadata: {
         processedFiles: processedFilesMetadata,
         uploadedAt: new Date().toISOString(),

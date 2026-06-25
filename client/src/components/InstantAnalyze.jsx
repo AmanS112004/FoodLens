@@ -55,6 +55,102 @@ export default function InstantAnalyze() {
     };
   }, [scanState]);
   
+  // Load analysis report by ID if query parameter exists on mount
+  React.useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    if (id) {
+      const fetchProductReport = async () => {
+        setScanState('scanning');
+        setScanProgress('Loading saved analysis report...');
+        try {
+          const response = await fetch(`http://localhost:5000/api/products/${id}`);
+          if (!response.ok) throw new Error('Product not found or failed to load');
+          const resData = await response.json();
+          const product = resData.product;
+          
+          if (product && product.fullAnalysis) {
+            setAnalysisResult(product.fullAnalysis);
+            // Populate manual correction overrides
+            setEditableMacros({
+              name: product.fullAnalysis.extractedMacros.name || product.name,
+              brand: product.fullAnalysis.extractedMacros.brand || product.brand,
+              servingSize: product.fullAnalysis.extractedMacros.servingSize || product.servingSize,
+              calories: product.fullAnalysis.extractedMacros.calories || product.calories,
+              protein: product.fullAnalysis.extractedMacros.protein || product.protein,
+              carbs: product.fullAnalysis.extractedMacros.carbs || product.carbs,
+              fat: product.fullAnalysis.extractedMacros.fat || product.fat,
+              fiber: product.fullAnalysis.extractedMacros.fiber || 0,
+              sugar: product.fullAnalysis.extractedMacros.sugar || 0,
+              addedSugar: product.fullAnalysis.extractedMacros.addedSugar || 0,
+              ingredientsText: (product.fullAnalysis.extractedMacros.ingredients || []).join(', ')
+            });
+          } else {
+            // Fallback for simple manually entered product objects
+            const fallbackResult = {
+              extractedMacros: {
+                name: product.name,
+                brand: product.brand,
+                servingSize: product.servingSize || '1 Serving',
+                calories: product.calories,
+                protein: product.protein,
+                carbs: product.carbs || 0,
+                fat: product.fat || 0,
+                ingredients: []
+              },
+              proteinScore: product.proteinScore || 50,
+              recommendationStatus: product.verdict === 'Excellent' || product.verdict === 'Good' ? 'Suitable' : 'Situational',
+              explanation: {
+                summary: product.explanation || 'No details available.',
+                strengths: [],
+                weaknesses: [],
+                recommendation: ''
+              },
+              proteinDensity: {
+                efficiencyGramsPer100Kcal: Number(((product.protein / (product.calories || 1)) * 100).toFixed(1)),
+                ratio: (product.protein / (product.calories || 1)) * 100,
+                percentileText: 'Calculated directly from product macros'
+              },
+              calorieShares: {
+                protein: Math.round(((product.protein * 4) / ((product.calories || 1) * 4)) * 100) || 30,
+                carbs: Math.round(((product.carbs * 4) / ((product.calories || 1) * 4)) * 100) || 40,
+                fat: Math.round(((product.fat * 9) / ((product.calories || 1) * 9)) * 100) || 30
+              },
+              scoreBreakdown: {
+                proteinDensity: 20,
+                sourceQuality: 15,
+                processing: 15,
+                satiety: 5,
+                ingredientQuality: 10
+              }
+            };
+            setAnalysisResult(fallbackResult);
+            setEditableMacros({
+              name: product.name,
+              brand: product.brand,
+              servingSize: product.servingSize || '1 Serving',
+              calories: product.calories,
+              protein: product.protein,
+              carbs: product.carbs || 0,
+              fat: product.fat || 0,
+              fiber: 0,
+              sugar: 0,
+              addedSugar: 0,
+              ingredientsText: ''
+            });
+          }
+          setScanState('result');
+        } catch (err) {
+          console.error('Error fetching report:', err);
+          setErrorMessage('Failed to load the analysis report. It may have expired or been deleted.');
+          setScanState('idle');
+        }
+      };
+      fetchProductReport();
+    }
+  }, []);
+
+  
   // File upload states
   const [selectedFiles, setSelectedFiles] = useState([]);
   const [previewUrls, setPreviewUrls] = useState([]);

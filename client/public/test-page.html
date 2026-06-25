@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mock E-Commerce Product Page</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: #f3f4f6;
+      color: #1f2937;
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container {
+      max-width: 800px;
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+    .brand {
+      color: #6b7280;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .nutrition-label {
+      border: 2px solid black;
+      padding: 16px;
+      max-width: 300px;
+      font-family: 'Arial Black', sans-serif;
+      margin-top: 20px;
+    }
+    .nutrition-header {
+      font-size: 28px;
+      border-bottom: 10px solid black;
+      padding-bottom: 4px;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <span class="brand" id="bylineInfo">visit the FlexFoods store</span>
+    <h1 id="productTitle">Super Whey Isolated Pro Cocoa Protein Bar</h1>
+    <p>A delicious high protein snack perfect for recovery and muscle building.</p>
+
+    <!-- Nutrition Facts text to trigger structured metadata scanning -->
+    <div class="nutrition-label">
+      <div class="nutrition-header">Nutrition Facts</div>
+      <p>Serving Size: 1 bar (60g)</p>
+      <hr style="height: 4px; background: black; border: none; margin: 4px 0;">
+      <p><strong>Energy / Calories: 160 kcal</strong></p>
+      <hr style="height: 2px; background: black; border: none; margin: 4px 0;">
+      <p><strong>Protein: 15g</strong></p>
+      <p>Total Carbohydrate: 12g</p>
+      <p>Total Fat: 4g</p>
+      <p>Sugar: 1g</p>
+    </div>
+  </div>
+
+  <!-- Mock Chrome Extension Runtime Environment -->
+  <script>
+    window.chrome = {
+      runtime: {
+        getURL: (path) => {
+          // Resolve to the compiled client public stylesheet path
+          return '/content.css';
+        },
+        sendMessage: (message, callback) => {
+          console.log('[Mock Extension] sendMessage:', message);
+          
+          if (message.type === 'ANALYZE_METADATA') {
+            // Simulate the backend API analysis call
+            setTimeout(() => {
+              callback({
+                success: true,
+                data: {
+                  id: 'prod-mock-999',
+                  name: message.metadata.name,
+                  brand: message.metadata.brand,
+                  calories: message.metadata.calories,
+                  protein: message.metadata.protein,
+                  carbs: message.metadata.carbs,
+                  fat: message.metadata.fat,
+                  sugar: message.metadata.sugar,
+                  addedSugars: message.metadata.sugar,
+                  proteinScore: 82, // High score
+                  verdict: 'Excellent',
+                  processingLevel: 'Processed',
+                  explanation: 'High protein density with moderate processing and very low sugar levels.'
+                }
+              });
+            }, 1200); // Shimmer loader shows for 1.2s
+          } else {
+            callback({ success: false, error: 'Unsupported mock message type' });
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Load the extension content script -->
+  <script src="/content.js"></script>
+
+</body>
+</html>

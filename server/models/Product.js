@@ -90,6 +90,9 @@ const ProductSchema = new mongoose.Schema({
   alternatives: [{
     type: String
   }],
+  fullAnalysis: {
+    type: Object
+  },
   createdAt: {
     type: Date,
     default: Date.now
